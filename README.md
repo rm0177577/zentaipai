@@ -1,0 +1,2 @@
+# zentaipai
+Website resmi ZENTAIPAI
