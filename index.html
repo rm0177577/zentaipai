@@ -1,73 +1,423 @@
-<!DOCTYPE html><html lang="id">
+<!DOCTYPE html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENTAIPAI Official</title>
+<meta name="theme-color" content="#080d18">
+<title>ZentaiPai</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:linear-gradient(145deg,#050816,#101e40,#07152c);
-color:white;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+* {
+    box-sizing: border-box;
 }
-.card{
-width:100%;
-max-width:420px;
-text-align:center;
-padding:35px 25px;
-border:1px solid #ffffff25;
-border-radius:25px;
-background:#ffffff0d;
-box-shadow:0 15px 50px #0008;
+
+html {
+    scroll-behavior: smooth;
 }
-.logo{
-width:90px;
-height:90px;
-margin:auto;
-border-radius:25px;
-background:linear-gradient(135deg,#00d4ff,#3155ff);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:42px;
-font-weight:bold;
+
+body {
+    margin: 0;
+    padding-bottom: 90px;
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
 }
-h1{letter-spacing:4px;font-size:30px}
-p{color:#b9c7dc;line-height:1.7}
-.download{
-display:block;
-padding:17px;
-margin-top:25px;
-border-radius:12px;
-background:linear-gradient(90deg,#00c6ff,#3155ff);
-color:white;
-text-decoration:none;
-font-weight:bold;
+
+/* HEADER */
+.header {
+    height: 70px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d1728;
+    border-bottom: 1px solid #203858;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-.footer{
-margin-top:30px;
-font-size:12px;
-color:#8799b5;
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#087cff,#00d5ff);
+    border-radius: 12px;
+    font-size: 27px;
+    box-shadow: 0 0 20px #168cff77;
+}
+
+.logo span {
+    color: #25baff;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    color: white;
+    background: linear-gradient(135deg,#168cff,#0759d8);
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BANNER */
+.hero {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 350px;
+    margin: 30px auto;
+    padding: 45px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 40%,#168cff88,transparent 35%),
+        linear-gradient(110deg,#102d56,#0c172b,#080d18);
+    border: 1px solid #24548b;
+    box-shadow: 0 10px 40px #087cff22;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: #35d5ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(35px,6vw,58px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #35d5ff;
+}
+
+.hero p {
+    color: #b8c9df;
+    line-height: 1.7;
+}
+
+.hero-decoration {
+    margin-left: auto;
+    font-size: 220px;
+    font-weight: 900;
+    color: #ffffff12;
+}
+
+/* SEARCH */
+.search {
+    width: 90%;
+    max-width: 1200px;
+    margin: 25px auto;
+    display: flex;
+    gap: 10px;
+    background: #111e32;
+    border: 1px solid #263e60;
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding: 12px;
+}
+
+/* KATEGORI */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.category-menu {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+.category-menu button {
+    white-space: nowrap;
+    background: #17263c;
+    border: 1px solid #2b4261;
+}
+
+.kategori {
+    margin-top: 40px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.heading h2 {
+    font-size: 21px;
+}
+
+.heading span {
+    color: #35d5ff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* POSTER */
+.film-container {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 5px 3px 20px;
+}
+
+.film {
+    flex: 0 0 165px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #111e32;
+    border: 1px solid #263e60;
+    transition: .25s;
+}
+
+.film:hover {
+    transform: translateY(-6px);
+    border-color: #168cff;
+}
+
+.poster {
+    height: 210px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    background:
+        radial-gradient(circle at 50% 40%,#168cff88,transparent 55%),
+        linear-gradient(145deg,#193d68,#091323);
+}
+
+.film-info {
+    padding: 12px;
+}
+
+.film h3 {
+    font-size: 14px;
+    min-height: 34px;
+}
+
+.film p {
+    color: #9eb1ca;
+    font-size: 11px;
+}
+
+.film button {
+    width: 100%;
+    padding: 9px;
+    font-size: 11px;
+}
+
+/* PANEL */
+.panel {
+    width: 90%;
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #101b2e;
+    border: 1px solid #263e60;
+    border-radius: 15px;
+}
+
+.panel h2 {
+    color: #35d5ff;
+}
+
+.panel input,
+.panel textarea {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 14px;
+    color: white;
+    background: #17263c;
+    border: 1px solid #304663;
+    border-radius: 9px;
+}
+
+.panel textarea {
+    min-height: 90px;
+}
+
+#daftarKomentar p {
+    padding: 12px;
+    background: #192a43;
+    border-radius: 9px;
+}
+
+progress {
+    width: 100%;
+    accent-color: #168cff;
+}
+
+/* NAVIGASI */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #0d1728;
+    border-top: 1px solid #263e60;
+    z-index: 200;
+}
+
+.bottom-nav button {
+    background: transparent;
+    color: #b8c9df;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    font-size: 19px;
+}
+
+.bottom-nav span {
+    font-size: 10px;
+}
+
+@media(max-width:600px) {
+    .hero {
+        padding: 25px;
+        min-height: 280px;
+    }
+
+    .hero-decoration {
+        font-size: 100px;
+    }
+
+    .film {
+        flex-basis: 145px;
+    }
+
+    .poster {
+        height: 185px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="card">
-<div class="logo">Z</div>
-<h1>ZENTAIPAI</h1>
-<p>Selamat datang di website resmi ZENTAIPAI.</p>
-<p>Download aplikasi Android kami secara gratis.</p><a class="download" href="zentaipai.apk" download>
-⬇ DOWNLOAD APK
-</a><div class="footer">
-ZENTAIPAI OFFICIAL WEBSITE<br>
-© 2026 ZENTAIPAI
-</div>
-</div>
+
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">Z</div>
+        <div>Zentai<span>Pai</span></div>
+    </div>
+    <button onclick="bukaProfil()">Profil</button>
+</header>
+
+<main id="beranda">
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">WELCOME TO ZENTAIPAI</div>
+            <h1>Dunia Anime<br><span>Tanpa Batas.</span></h1>
+            <p>Jelajahi anime dan film favoritmu dalam satu tempat.</p>
+            <button onclick="kePencarian()">Jelajahi Sekarang →</button>
+        </div>
+        <div class="hero-decoration">Z</div>
+    </section>
+
+    <section class="search">
+        <input id="pencarian" type="search"
+            placeholder="Cari anime atau film...">
+        <button onclick="cariFilm()">⌕</button>
+    </section>
+
+    <div class="category-menu">
+        <button onclick="keBeranda()">Semua</button>
+        <button onclick="document.getElementById('animePopuler').scrollIntoView()">Anime</button>
+        <button onclick="document.getElementById('filmTerbaru').scrollIntoView()">Film</button>
+        <button onclick="keKomunitas()">Komunitas</button>
+    </div>
+
+    <section class="kategori">
+        <div class="heading">
+            <h2>🔥 Anime Populer</h2>
+            <span>TRENDING</span>
+        </div>
+        <div id="animePopuler" class="film-container"></div>
+    </section>
+
+    <section class="kategori">
+        <div class="heading">
+            <h2>✨ Anime Terbaru</h2>
+            <span>NEW</span>
+        </div>
+        <div id="animeTerbaru" class="film-container"></div>
+    </section>
+
+    <section class="kategori">
+        <div class="heading">
+            <h2>🎬 Film Terbaru</h2>
+            <span>MOVIES</span>
+        </div>
+        <div id="filmTerbaru" class="film-container"></div>
+    </section>
+
+</main>
+
+<section id="detail" class="panel">
+    <h2>Detail Anime / Film</h2>
+    <p>Pilih judul untuk melihat detailnya.</p>
+</section>
+
+<section id="komunitas" class="panel">
+    <h2>💬 Komunitas ZentaiPai</h2>
+    <input id="nama" placeholder="Nama kamu">
+    <textarea id="isiKomentar" placeholder="Tulis komentar..."></textarea>
+    <button onclick="kirimKomentar()">Posting</button>
+    <div id="daftarKomentar"></div>
+</section>
+
+<section id="profil" class="panel">
+    <h2>👤 Profil Saya</h2>
+    <p>Nama: Pengguna ZentaiPai</p>
+    <p>Level: <span id="level">1</span></p>
+    <p>Poin: <span id="poin">0</span></p>
+    <progress id="kemajuanLevel" value="0" max="50"></progress>
+</section>
+
+<nav class="bottom-nav">
+    <button onclick="keBeranda()">⌂<span>Beranda</span></button>
+    <button onclick="kePencarian()">⌕<span>Cari</span></button>
+    <button onclick="keKomunitas()">▤<span>Komunitas</span></button>
+    <button onclick="bukaProfil()">◉<span>Profil</span></button>
+</nav>
+
+<script src="script.js"></script>
 </body>
 </html>
